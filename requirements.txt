@@ -1,0 +1,6 @@
+pyTelegramBotAPI==4.27.0
+python-dotenv==1.1.0
+requests~=2.32.3
+loguru~=0.7.3
+peewee~=3.18.1
+python-telegram-bot-pagination~=0.0.3

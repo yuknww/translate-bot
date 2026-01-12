@@ -1,0 +1,555 @@
+2025-05-16 11:10:51 | ERROR | Ошибка перевода текста для user_id=1234: 404 Client Error: Not Found for url: https://aibit-translator.p.rapidapi.com/api/v1/translator/tex
+Traceback (most recent call last):
+
+  File "/Users/timofey/PycharmProjects/python_basic_diploma/api/site_api_handler.py", line 72, in <module>
+    print(translate("Hello", 1234))
+          └ <function translate at 0x1065414e0>
+
+> File "/Users/timofey/PycharmProjects/python_basic_diploma/api/site_api_handler.py", line 59, in translate
+    response.raise_for_status()
+    │        └ <function Response.raise_for_status at 0x1066aa340>
+    └ <Response [404]>
+
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/requests/models.py", line 1024, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+          │         │                        └ <Response [404]>
+          │         └ '404 Client Error: Not Found for url: https://aibit-translator.p.rapidapi.com/api/v1/translator/tex'
+          └ <class 'requests.exceptions.HTTPError'>
+
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://aibit-translator.p.rapidapi.com/api/v1/translator/tex
+2025-05-17 16:51:25 | INFO | Вызвана команда /start пользователем user_id: 734641318
+2025-05-17 16:51:26 | INFO | Пользователю user_id: 734641318 отправлено приветственное сообщение
+2025-05-17 16:53:04 | INFO | Вызвана команда /start пользователем user_id: 734641318
+2025-05-17 16:53:05 | INFO | Пользователю user_id: 734641318 отправлено приветственное сообщение
+2025-05-17 16:54:10 | INFO | Вызвана команда /start пользователем user_id: 734641318
+2025-05-17 16:54:11 | INFO | Пользователю user_id: 734641318 отправлено приветственное сообщение
+2025-05-17 16:56:28 | INFO | Пользователь user_id: 734641318 вызвал команду /stats
+2025-05-18 21:03:50 | INFO | Вызвана команда /start пользователем user_id: 734641318
+2025-05-18 21:03:52 | INFO | Пользователю user_id: 734641318 отправлено приветственное сообщение
+2025-05-18 21:03:58 | INFO | Пользователь user_id: 734641318 вызвал команду /stats
+2025-05-18 21:27:39 | INFO | Пользователь user_id: 734641318 вызвал команду /stats
+2025-05-18 21:28:54 | INFO | Data updated
+2025-05-18 21:32:14 | INFO | Data updated
+2025-05-18 21:33:18 | INFO | Data updated, user: 734641318, favorites_data {'hz': 'How are you'}
+2025-05-18 21:33:50 | INFO | Data updated, user: 734641318, favorites_data {'hz': 'Как у тебя дела'}
+2025-05-18 21:35:56 | INFO | Data updated, user: 734641318, favorites_data {'hz': 'Как у тебя дела'}
+2025-05-18 21:43:48 | INFO | Data updated, user: 734641318, favorites_data {'Привет как дела': 'Hi, how are you'}
+2025-05-18 21:44:39 | ERROR | User: 734641318. Не удалось добавить в избранное, ошибка: can only concatenate str (not "dict") to str
+Traceback (most recent call last):
+
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 1012, in _bootstrap
+    self._bootstrap_inner()
+    │    └ <function Thread._bootstrap_inner at 0x103199440>
+    └ <WorkerThread(WorkerThread1, started daemon 6160527360)>
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    │    └ <function WorkerThread.run at 0x104615a80>
+    └ <WorkerThread(WorkerThread1, started daemon 6160527360)>
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/telebot/util.py", line 93, in run
+    task(*args, **kwargs)
+    │     │       └ {'handlers': [{'function': <function add_favorites at 0x104b1e3e0>, 'pass_bot': False, 'filters': {'func': <function <lambda>...
+    │     └ (<telebot.types.CallbackQuery object at 0x104b2d400>,)
+    └ <bound method TeleBot._run_middlewares_and_handler of <telebot.TeleBot object at 0x104953380>>
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/telebot/__init__.py", line 9759, in _run_middlewares_and_handler
+    result = handler['function'](message)
+             │                   └ <telebot.types.CallbackQuery object at 0x104b2d400>
+             └ {'function': <function add_favorites at 0x104b1e3e0>, 'pass_bot': False, 'filters': {'func': <function <lambda> at 0x104b1e2a...
+
+  File "/Users/timofey/PycharmProjects/python_basic_diploma/handlers/callback_query_handlers/favorites_query.py", line 12, in add_favorites
+    add_favorites_to_db(user_id, source_text, text)
+    │                   │        │            └ 'Hello'
+    │                   │        └ 'привет'
+    │                   └ 734641318
+    └ <function add_favorites_to_db at 0x1039398a0>
+
+> File "/Users/timofey/PycharmProjects/python_basic_diploma/database/favorites_crud.py", line 11, in add_favorites_to_db
+    user.favorites += favorites_data
+    │    │            └ {'привет': 'Hello'}
+    │    └ <peewee.FieldAccessor object at 0x102e28710>
+    └ <User: 734641318>
+
+TypeError: can only concatenate str (not "dict") to str
+2025-05-18 21:45:24 | ERROR | User: 734641318. Не удалось добавить в избранное, ошибка: 'str' object has no attribute 'update'
+Traceback (most recent call last):
+
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 1012, in _bootstrap
+    self._bootstrap_inner()
+    │    └ <function Thread._bootstrap_inner at 0x104d7d440>
+    └ <WorkerThread(WorkerThread2, started daemon 6147944448)>
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    │    └ <function WorkerThread.run at 0x10620da80>
+    └ <WorkerThread(WorkerThread2, started daemon 6147944448)>
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/telebot/util.py", line 93, in run
+    task(*args, **kwargs)
+    │     │       └ {'handlers': [{'function': <function add_favorites at 0x1067163e0>, 'pass_bot': False, 'filters': {'func': <function <lambda>...
+    │     └ (<telebot.types.CallbackQuery object at 0x106725400>,)
+    └ <bound method TeleBot._run_middlewares_and_handler of <telebot.TeleBot object at 0x10654b380>>
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/telebot/__init__.py", line 9759, in _run_middlewares_and_handler
+    result = handler['function'](message)
+             │                   └ <telebot.types.CallbackQuery object at 0x106725400>
+             └ {'function': <function add_favorites at 0x1067163e0>, 'pass_bot': False, 'filters': {'func': <function <lambda> at 0x1067162a...
+
+  File "/Users/timofey/PycharmProjects/python_basic_diploma/handlers/callback_query_handlers/favorites_query.py", line 12, in add_favorites
+    add_favorites_to_db(user_id, source_text, text)
+    │                   │        │            └ 'Hello'
+    │                   │        └ 'привет'
+    │                   └ 734641318
+    └ <function add_favorites_to_db at 0x10554d8a0>
+
+> File "/Users/timofey/PycharmProjects/python_basic_diploma/database/favorites_crud.py", line 11, in add_favorites_to_db
+    user.favorites.update(favorites_data)
+    │    │                └ {'привет': 'Hello'}
+    │    └ <peewee.FieldAccessor object at 0x1048d8710>
+    └ <User: 734641318>
+
+AttributeError: 'str' object has no attribute 'update'
+2025-05-18 21:58:31 | INFO | Вызвана команда /start пользователем user_id: 734641318
+2025-05-18 21:58:32 | INFO | Пользователю user_id: 734641318 отправлено приветственное сообщение
+2025-05-18 21:58:36 | ERROR | User: 734641318. Не удалось добавить в избранное, ошибка: NOT NULL constraint failed: favorites.user_id
+Traceback (most recent call last):
+
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/peewee.py", line 3322, in execute_sql
+    cursor.execute(sql, params or ())
+    │      │       │    └ [datetime.date(2025, 5, 18), 'Привет как дела', 'Hi, how are you']
+    │      │       └ 'INSERT INTO "favorites" ("created_at", "source_text", "translated_text") VALUES (?, ?, ?)'
+    │      └ <method 'execute' of 'sqlite3.Cursor' objects>
+    └ <sqlite3.Cursor object at 0x106a80a40>
+
+sqlite3.IntegrityError: NOT NULL constraint failed: favorites.user_id
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 1012, in _bootstrap
+    self._bootstrap_inner()
+    │    └ <function Thread._bootstrap_inner at 0x104bed580>
+    └ <WorkerThread(WorkerThread2, started daemon 6150254592)>
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    │    └ <function WorkerThread.run at 0x10667d440>
+    └ <WorkerThread(WorkerThread2, started daemon 6150254592)>
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/telebot/util.py", line 93, in run
+    task(*args, **kwargs)
+    │     │       └ {'handlers': [{'function': <function add_favorites at 0x1067b2980>, 'pass_bot': False, 'filters': {'func': <function <lambda>...
+    │     └ (<telebot.types.CallbackQuery object at 0x106985450>,)
+    └ <bound method TeleBot._run_middlewares_and_handler of <telebot.TeleBot object at 0x1066578c0>>
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/telebot/__init__.py", line 9759, in _run_middlewares_and_handler
+    result = handler['function'](message)
+             │                   └ <telebot.types.CallbackQuery object at 0x106985450>
+             └ {'function': <function add_favorites at 0x1067b2980>, 'pass_bot': False, 'filters': {'func': <function <lambda> at 0x1067b284...
+
+  File "/Users/timofey/PycharmProjects/python_basic_diploma/handlers/callback_query_handlers/favorites_query.py", line 12, in add_favorites
+    add_favorites_to_db(user_id, source_text, text)
+    │                   │        │            └ 'Hi, how are you'
+    │                   │        └ 'Привет как дела'
+    │                   └ 734641318
+    └ <function add_favorites_to_db at 0x105466660>
+
+> File "/Users/timofey/PycharmProjects/python_basic_diploma/database/favorites_crud.py", line 13, in add_favorites_to_db
+    Favorites.create(user=user, source_text=source_text, translated_text=text)
+    │         │           │                 │                            └ 'Hi, how are you'
+    │         │           │                 └ 'Привет как дела'
+    │         │           └ <User: 734641318>
+    │         └ <classmethod(<function Model.create at 0x104cec7c0>)>
+    └ <Model: Favorites>
+
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/peewee.py", line 6746, in create
+    inst.save(force_insert=True)
+    │    └ <function Model.save at 0x104ced1c0>
+    └ <Favorites: None>
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/peewee.py", line 6956, in save
+    pk = self.insert(**field_dict).execute()
+         │    │        └ {'created_at': datetime.datetime(2025, 5, 18, 21, 58, 1, 551626), 'source_text': 'Привет как дела', 'translated_text': 'Hi, h...
+         │    └ <classmethod(<function Model.insert at 0x104cec360>)>
+         └ <Favorites: None>
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/peewee.py", line 2036, in inner
+    return method(self, database, *args, **kwargs)
+           │      │     │          │       └ {}
+           │      │     │          └ ()
+           │      │     └ <peewee.SqliteDatabase object at 0x104566cf0>
+           │      └ <peewee.ModelInsert object at 0x106984910>
+           └ <function BaseQuery.execute at 0x104cb22a0>
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/peewee.py", line 2107, in execute
+    return self._execute(database)
+           │    │        └ <peewee.SqliteDatabase object at 0x104566cf0>
+           │    └ <function Insert._execute at 0x104cbb880>
+           └ <peewee.ModelInsert object at 0x106984910>
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/peewee.py", line 2912, in _execute
+    return super(Insert, self)._execute(database)
+                 │       │              └ <peewee.SqliteDatabase object at 0x104566cf0>
+                 │       └ <peewee.ModelInsert object at 0x106984910>
+                 └ <class 'peewee.Insert'>
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/peewee.py", line 2625, in _execute
+    cursor = database.execute(self)
+             │        │       └ <peewee.ModelInsert object at 0x106984910>
+             │        └ <function Database.execute at 0x104cc2520>
+             └ <peewee.SqliteDatabase object at 0x104566cf0>
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/peewee.py", line 3330, in execute
+    return self.execute_sql(sql, params)
+           │    │           │    └ [datetime.date(2025, 5, 18), 'Привет как дела', 'Hi, how are you']
+           │    │           └ 'INSERT INTO "favorites" ("created_at", "source_text", "translated_text") VALUES (?, ?, ?)'
+           │    └ <function Database.execute_sql at 0x104cc2480>
+           └ <peewee.SqliteDatabase object at 0x104566cf0>
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/peewee.py", line 3320, in execute_sql
+    with __exception_wrapper__:
+         └ <peewee.ExceptionWrapper object at 0x104cb62c0>
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/peewee.py", line 3088, in __exit__
+    reraise(new_type, new_type(exc_value, *exc_args), traceback)
+    │       │         │        │           │          └ <traceback object at 0x106a68bc0>
+    │       │         │        │           └ ('NOT NULL constraint failed: favorites.user_id',)
+    │       │         │        └ IntegrityError('NOT NULL constraint failed: favorites.user_id')
+    │       │         └ <class 'peewee.IntegrityError'>
+    │       └ <class 'peewee.IntegrityError'>
+    └ <function reraise at 0x104c879c0>
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/peewee.py", line 196, in reraise
+    raise value.with_traceback(tb)
+          │     │              └ <traceback object at 0x106a68bc0>
+          │     └ <method 'with_traceback' of 'BaseException' objects>
+          └ IntegrityError('NOT NULL constraint failed: favorites.user_id')
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/peewee.py", line 3322, in execute_sql
+    cursor.execute(sql, params or ())
+    │      │       │    └ [datetime.date(2025, 5, 18), 'Привет как дела', 'Hi, how are you']
+    │      │       └ 'INSERT INTO "favorites" ("created_at", "source_text", "translated_text") VALUES (?, ?, ?)'
+    │      └ <method 'execute' of 'sqlite3.Cursor' objects>
+    └ <sqlite3.Cursor object at 0x106a80a40>
+
+peewee.IntegrityError: NOT NULL constraint failed: favorites.user_id
+2025-05-18 21:59:02 | INFO | Вызвана команда /start пользователем user_id: 734641318
+2025-05-18 21:59:02 | INFO | Пользователю user_id: 734641318 отправлено приветственное сообщение
+2025-05-18 21:59:06 | INFO | Добавлено в избранное. User: 734641318
+2025-05-18 22:25:46 | INFO | Добавлено в избранное. User: 734641318
+2025-05-18 23:12:13 | INFO | Вызвана команда /start пользователем user_id: 734641318
+2025-05-18 23:12:13 | INFO | Пользователю user_id: 734641318 отправлено приветственное сообщение
+2025-05-18 23:56:28 | INFO | Добавлено в историю: user_id: 734641318, действие: Сменить язык, ответ: Язык перевода изменён на Арабский
+2025-05-18 23:56:57 | INFO | Добавлено в избранное. User: 734641318
+2025-05-18 23:57:02 | INFO | Отправлено 
+2025-05-18 23:58:59 | INFO | Отправлены избранные переводы user_id: 734641318
+2025-05-19 10:29:15 | INFO | Вызвана команда /start пользователем user_id: 734641318
+2025-05-19 10:29:15 | INFO | Пользователю user_id: 734641318 отправлено приветственное сообщение
+2025-05-19 10:29:17 | INFO | Отправлены избранные переводы user_id: 734641318
+2025-05-19 10:29:28 | INFO | Добавлено в историю: user_id: 734641318, действие: Выполнен перевод, ответ: Привет как дела: مرحباً كيف حالك
+2025-05-19 10:29:37 | INFO | Добавлено в историю: user_id: 734641318, действие: Сменить язык, ответ: Язык перевода изменён на Английский
+2025-05-19 10:29:37 | INFO | User: 734641318 сменил язык
+2025-05-19 10:34:12 | INFO | Добавлено в историю: user_id: 734641318. Действие: Сменить язык Ответ: Язык перевода изменён на Греческий
+2025-05-19 10:34:12 | INFO | User: 734641318 сменил язык
+2025-05-19 10:34:14 | INFO | Добавлено в историю: user_id: 734641318. Действие: Сменить язык Ответ: Язык перевода изменён на Английский
+2025-05-19 10:34:14 | INFO | User: 734641318 сменил язык
+2025-05-19 10:35:02 | INFO | Добавлено в историю: user_id: 734641318. Действие: Сменить язык Ответ: Язык перевода изменён на Турецкий
+2025-05-19 10:35:02 | INFO | User: 734641318 сменил язык. Английский на Турецкий
+2025-05-19 10:35:37 | INFO | Добавлено в историю: user_id: 734641318. Действие: Сменить язык Ответ: Язык перевода изменён на Узбекский
+2025-05-19 10:35:37 | INFO | User: 734641318 сменил язык. Турецкий на Узбекский
+2025-05-19 10:35:42 | INFO | Добавлено в историю: user_id: 734641318. Действие: Сменить язык Ответ: Язык перевода изменён на Турецкий
+2025-05-19 10:35:42 | INFO | User: 734641318 сменил язык. Узбекский на Турецкий
+2025-05-19 10:37:27 | INFO | Добавлено в историю: user_id: 734641318. Действие: Выполнен перевод Ответ: Меня зовут Тима, а тебя как?: Benim adım Tima, sizinki ne?
+2025-05-19 10:40:28 | INFO | Добавлено в историю: user_id: 734641318. Действие: Выполнен перевод Ответ: Привет: Merhaba
+2025-05-19 10:41:18 | INFO | Добавлено в историю: user_id: 734641318. Действие: Сменить язык Ответ: Язык перевода изменён на Английский
+2025-05-19 10:41:18 | INFO | User: 734641318 сменил язык. Турецкий на Английский
+2025-05-19 10:41:55 | INFO | Вызвана команда /start пользователем user_id: 6007859175
+2025-05-19 10:41:56 | INFO | Пользователю user_id: 6007859175 отправлено приветственное сообщение
+2025-05-19 10:42:12 | INFO | Добавлено в историю: user_id: 6007859175. Действие: Выполнен перевод Ответ: привет, я бот: Hi, I'm a bot
+2025-05-19 10:42:15 | INFO | Добавлено в избранное. User: 6007859175
+2025-05-19 10:42:24 | INFO | Отправлены избранные переводы user_id: 6007859175
+2025-05-19 10:51:49 | INFO | Добавлено в историю: user_id: 6007859175. Действие: Сменить язык Ответ: Язык перевода изменён на Французский
+2025-05-19 10:51:49 | INFO | User: 6007859175 сменил язык. Английский на Французский
+2025-05-19 10:55:20 | INFO | Добавлено в избранное. User: 6007859175
+2025-05-19 10:55:20 | INFO | Добавлено в историю: user_id: 6007859175. Действие: Перевод добавлен в избранное Ответ: привет, я бот: Hi, I'm a bot
+2025-05-19 10:55:20 | INFO | User: 6007859175 добавил перевод в избранное. привет, я бот: Hi, I'm a bot
+2025-05-19 10:56:25 | INFO | Добавлено в историю: user_id: 6007859175. Действие: Выполнен перевод Ответ: Я люблю французский: J'aime le français
+2025-05-19 10:56:27 | INFO | User: 6007859175 добавил перевод в избранное. Я люблю французский: J'aime le français
+2025-05-19 10:56:27 | INFO | Добавлено в историю: user_id: 6007859175. Действие: Перевод добавлен в избранное Ответ: Я люблю французский: J'aime le français
+2025-05-19 10:57:25 | INFO | Добавлено в историю: user_id: 734641318. Действие: Выполнен перевод Ответ: я люблю английский: I love English
+2025-05-19 10:57:27 | INFO | User: 734641318 добавил перевод в избранное. я люблю английский: I love English
+2025-05-19 10:57:27 | INFO | Добавлено в историю: user_id: 734641318. Действие: Перевод добавлен в избранное Ответ: я люблю английский: I love English
+2025-05-19 10:57:48 | INFO | Отправлены избранные переводы user_id: 734641318
+2025-05-19 10:59:43 | INFO | Отправлены избранные переводы user_id: 6007859175
+2025-05-19 11:01:31 | INFO | Добавлено в историю: user_id: 734641318. Действие: Выполнен перевод Ответ: ещё раз: again
+2025-05-19 11:01:33 | INFO | User: 734641318 добавил перевод в избранное. ещё раз: again
+2025-05-19 11:01:33 | INFO | Добавлено в историю: user_id: 734641318. Действие: Перевод добавлен в избранное Ответ: ещё раз: again
+2025-05-19 11:04:18 | INFO | Добавлено в историю: user_id: 734641318. Действие: Выполнен перевод Ответ: ещё: more
+2025-05-19 11:04:20 | INFO | User: 734641318 добавил перевод в избранное. ещё: more
+2025-05-19 11:04:20 | INFO | Добавлено в историю: user_id: 734641318. Действие: Перевод добавлен в избранное Ответ: ещё: more
+2025-05-19 11:06:26 | ERROR | User: 734641318. Перевод уже добавлен в избранное
+2025-05-19 11:06:46 | ERROR | User: 734641318. Перевод уже добавлен в избранное
+NoneType: None
+2025-05-19 11:07:07 | INFO | Ошибка! User: 734641318. Перевод уже добавлен в избранное
+2025-05-19 11:15:01 | ERROR | User: 734641318. Ошибка при получение избранных из базы данных: 'History' object has no attribute 'source_text'
+Traceback (most recent call last):
+
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 1012, in _bootstrap
+    self._bootstrap_inner()
+    │    └ <function Thread._bootstrap_inner at 0x1051e1580>
+    └ <WorkerThread(WorkerThread2, started daemon 6145175552)>
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    │    └ <function WorkerThread.run at 0x1066f82c0>
+    └ <WorkerThread(WorkerThread2, started daemon 6145175552)>
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/telebot/util.py", line 93, in run
+    task(*args, **kwargs)
+    │     │       └ {'handlers': [{'function': <function handle_start at 0x1077d58a0>, 'pass_bot': False, 'filters': {'content_types': ['text'], ...
+    │     └ (<telebot.types.Message object at 0x1077dd2b0>,)
+    └ <bound method TeleBot._run_middlewares_and_handler of <telebot.TeleBot object at 0x10748b8c0>>
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/telebot/__init__.py", line 9759, in _run_middlewares_and_handler
+    result = handler['function'](message)
+             │                   └ <telebot.types.Message object at 0x1077dd2b0>
+             └ {'function': <function handle_history at 0x1077d5d00>, 'pass_bot': False, 'filters': {'content_types': ['text'], 'commands': ...
+
+  File "/Users/timofey/PycharmProjects/python_basic_diploma/handlers/history.py", line 10, in handle_history
+
+> File "/Users/timofey/PycharmProjects/python_basic_diploma/database/history_crud.py", line 23, in get_history_from_db
+    )
+
+AttributeError: 'History' object has no attribute 'source_text'
+2025-05-19 13:04:22 | INFO | Добавлено в историю: user_id: 734641318. Действие: Выполнен перевод Ответ: меня зовут Тима и я делаю ботов: My name is Tima and I make bots
+2025-05-19 13:04:26 | INFO | User: 734641318 добавил перевод в избранное. меня зовут Тима и я делаю ботов: My name is Tima and I make bots
+2025-05-19 13:04:26 | INFO | Добавлено в историю: user_id: 734641318. Действие: Перевод добавлен в избранное Ответ: меня зовут Тима и я делаю ботов: My name is Tima and I make bots
+2025-05-19 13:04:59 | INFO | Отправлены избранные переводы user_id: 734641318
+2025-05-19 13:07:53 | INFO | Добавлено в историю: user_id: 734641318. Действие: Сменить язык Ответ: Язык перевода изменён на Арабский
+2025-05-19 13:07:53 | INFO | User: 734641318 сменил язык. Английский на Арабский
+2025-05-19 13:18:49 | INFO | Вызвана команда /start пользователем user_id: 734641318
+2025-05-19 13:18:50 | INFO | Пользователю user_id: 734641318 отправлено приветственное сообщение
+2025-05-19 13:18:53 | INFO | Пользователь user_id: 734641318 вызвал команду /stats
+2025-05-19 16:04:19 | INFO | Добавлено в историю: user_id: 734641318. Действие: Выполнен перевод Ответ: Привет: مرحبًا
+2025-05-19 16:15:07 | INFO | Вызвана команда /start пользователем user_id: 734641318
+2025-05-19 16:15:07 | INFO | Пользователю user_id: 734641318 отправлено приветственное сообщение
+2025-05-19 16:17:52 | INFO | Вызвана команда /start пользователем user_id: 734641318
+2025-05-19 16:17:52 | INFO | Пользователю user_id: 734641318 отправлено приветственное сообщение
+2025-05-19 16:17:57 | INFO | Отправлены избранные переводы user_id: 734641318
+2025-05-19 16:19:06 | INFO | User: 734641318. Выполнен перевод
+2025-05-19 16:19:06 | INFO | Добавлено в историю: user_id: 734641318. Действие: Выполнен перевод Ответ: Привет, как дела?: Hi, how are you?
+2025-05-19 16:19:08 | INFO | User: 734641318 добавил перевод в избранное. Привет, как дела?: Hi, how are you?
+2025-05-19 16:19:08 | INFO | Добавлено в историю: user_id: 734641318. Действие: Перевод добавлен в избранное Ответ: Привет, как дела?: Hi, how are you?
+2025-05-19 16:19:11 | INFO | Отправлены избранные переводы user_id: 734641318
+2025-05-19 16:20:21 | INFO | Добавлено в историю: user_id: 734641318. Действие: Сменить язык Ответ: Язык перевода изменён на Итальянский
+2025-05-19 16:20:21 | INFO | User: 734641318 сменил язык. Английский на Итальянский
+2025-05-19 16:20:27 | INFO | User: 734641318. Выполнен перевод
+2025-05-19 16:20:27 | INFO | Добавлено в историю: user_id: 734641318. Действие: Выполнен перевод Ответ: как дела: Come stai
+2025-05-19 16:20:29 | INFO | User: 734641318 добавил перевод в избранное. как дела: Come stai
+2025-05-19 16:20:29 | INFO | Добавлено в историю: user_id: 734641318. Действие: Перевод добавлен в избранное Ответ: как дела: Come stai
+2025-05-19 16:20:42 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:20:52 | INFO | Пользователь user_id: 734641318 вызвал команду /stats
+2025-05-19 16:22:16 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:22:35 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:32:19 | INFO | Вызвана команда /start пользователем user_id: 734641318
+2025-05-19 16:32:19 | INFO | Пользователю user_id: 734641318 отправлено приветственное сообщение
+2025-05-19 16:32:24 | INFO | User: 734641318. Выполнен перевод
+2025-05-19 16:32:24 | INFO | Добавлено в историю: user_id: 734641318. Действие: Выполнен перевод Ответ: Привет бот: Hello bot
+2025-05-19 16:32:26 | INFO | User: 734641318 добавил перевод в избранное. Привет бот: Hello bot
+2025-05-19 16:32:26 | INFO | Добавлено в историю: user_id: 734641318. Действие: Перевод добавлен в избранное Ответ: Привет бот: Hello bot
+2025-05-19 16:32:33 | INFO | Добавлено в историю: user_id: 734641318. Действие: Сменить язык Ответ: Язык перевода изменён на Французский
+2025-05-19 16:32:33 | INFO | User: 734641318 сменил язык. Английский на Французский
+2025-05-19 16:32:37 | INFO | User: 734641318. Выполнен перевод
+2025-05-19 16:32:37 | INFO | Добавлено в историю: user_id: 734641318. Действие: Выполнен перевод Ответ: как дела: Comment vas-tu
+2025-05-19 16:32:38 | INFO | User: 734641318 добавил перевод в избранное. как дела: Comment vas-tu
+2025-05-19 16:32:38 | INFO | Добавлено в историю: user_id: 734641318. Действие: Перевод добавлен в избранное Ответ: как дела: Comment vas-tu
+2025-05-19 16:32:40 | INFO | Отправлены избранные переводы user_id: 734641318
+2025-05-19 16:32:59 | INFO | Пользователь user_id: 734641318 вызвал команду /stats
+2025-05-19 16:33:02 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:33:14 | INFO | User: 734641318. Выполнен перевод
+2025-05-19 16:33:14 | INFO | Добавлено в историю: user_id: 734641318. Действие: Выполнен перевод Ответ: Я люблю Пайтон: J'aime Python
+2025-05-19 16:33:17 | INFO | User: 734641318 добавил перевод в избранное. Я люблю Пайтон: J'aime Python
+2025-05-19 16:33:17 | INFO | Добавлено в историю: user_id: 734641318. Действие: Перевод добавлен в избранное Ответ: Я люблю Пайтон: J'aime Python
+2025-05-19 16:33:23 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:33:32 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:33:48 | INFO | Добавлено в историю: user_id: 734641318. Действие: Сменить язык Ответ: Язык перевода изменён на Греческий
+2025-05-19 16:33:48 | INFO | User: 734641318 сменил язык. Французский на Греческий
+2025-05-19 16:33:55 | INFO | User: 734641318. Выполнен перевод
+2025-05-19 16:33:55 | INFO | Добавлено в историю: user_id: 734641318. Действие: Выполнен перевод Ответ: Привет на Греческом: Γεια σας στα ελληνικά
+2025-05-19 16:33:57 | INFO | User: 734641318 добавил перевод в избранное. Привет на Греческом: Γεια σας στα ελληνικά
+2025-05-19 16:33:57 | INFO | Добавлено в историю: user_id: 734641318. Действие: Перевод добавлен в избранное Ответ: Привет на Греческом: Γεια σας στα ελληνικά
+2025-05-19 16:34:00 | INFO | Отправлены избранные переводы user_id: 734641318
+2025-05-19 16:34:02 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:34:39 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:34:41 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:34:42 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:34:43 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:34:58 | INFO | Добавлено в историю: user_id: 734641318. Действие: Сменить язык Ответ: Язык перевода изменён на Английский
+2025-05-19 16:34:58 | INFO | User: 734641318 сменил язык. Греческий на Английский
+2025-05-19 16:35:02 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:35:03 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:35:13 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:35:17 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:35:19 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:35:20 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:35:22 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:35:58 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:35:59 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:36:00 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:36:01 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:36:02 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:37:24 | ERROR | User: 734641318. Ошибка при получение истории из базы данных: name 'paginated_history' is not defined
+Traceback (most recent call last):
+
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 1012, in _bootstrap
+    self._bootstrap_inner()
+    │    └ <function Thread._bootstrap_inner at 0x1009e1620>
+    └ <WorkerThread(WorkerThread1, started daemon 6204305408)>
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    │    └ <function WorkerThread.run at 0x101f302c0>
+    └ <WorkerThread(WorkerThread1, started daemon 6204305408)>
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/telebot/util.py", line 93, in run
+    task(*args, **kwargs)
+    │     │       └ {'handlers': [{'function': <function handle_start at 0x1024598a0>, 'pass_bot': False, 'filters': {'content_types': ['text'], ...
+    │     └ (<telebot.types.Message object at 0x102461400>,)
+    └ <bound method TeleBot._run_middlewares_and_handler of <telebot.TeleBot object at 0x10228b8c0>>
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/telebot/__init__.py", line 9759, in _run_middlewares_and_handler
+    result = handler['function'](message)
+             │                   └ <telebot.types.Message object at 0x102461400>
+             └ {'function': <function handle_history at 0x10245a200>, 'pass_bot': False, 'filters': {'content_types': ['text'], 'commands': ...
+
+  File "/Users/timofey/PycharmProjects/python_basic_diploma/handlers/history.py", line 14, in handle_history
+    entries, total = get_history_from_db(user_id)
+                     │                   └ 734641318
+                     └ <function get_history_from_db at 0x102459ee0>
+
+> File "/Users/timofey/PycharmProjects/python_basic_diploma/database/history_crud.py", line 50, in get_history_from_db
+    for entry in paginated_history
+
+NameError: name 'paginated_history' is not defined
+2025-05-19 16:38:06 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:38:08 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:38:09 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:38:14 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:38:24 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:41:08 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:41:09 | INFO | Добавлено в историю: user_id: 734641318. Действие: Сменить язык Ответ: Язык перевода изменён на Корейский
+2025-05-19 16:41:09 | INFO | User: 734641318 сменил язык. Английский на Корейский
+2025-05-19 16:41:10 | INFO | Добавлено в историю: user_id: 734641318. Действие: Сменить язык Ответ: Язык перевода изменён на Английский
+2025-05-19 16:41:10 | INFO | User: 734641318 сменил язык. Корейский на Английский
+2025-05-19 16:41:11 | INFO | Добавлено в историю: user_id: 734641318. Действие: Сменить язык Ответ: Язык перевода изменён на Арабский
+2025-05-19 16:41:11 | INFO | User: 734641318 сменил язык. Английский на Арабский
+2025-05-19 16:41:12 | INFO | Добавлено в историю: user_id: 734641318. Действие: Сменить язык Ответ: Язык перевода изменён на Вьетнамский
+2025-05-19 16:41:12 | INFO | User: 734641318 сменил язык. Арабский на Вьетнамский
+2025-05-19 16:41:13 | INFO | Добавлено в историю: user_id: 734641318. Действие: Сменить язык Ответ: Язык перевода изменён на Испанский
+2025-05-19 16:41:13 | INFO | User: 734641318 сменил язык. Вьетнамский на Испанский
+2025-05-19 16:41:18 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:41:20 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:41:23 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:44:22 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:44:23 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:44:29 | INFO | Добавлено в историю: user_id: 734641318. Действие: Сменить язык Ответ: Язык перевода изменён на Греческий
+2025-05-19 16:44:29 | INFO | User: 734641318 сменил язык. Испанский на Греческий
+2025-05-19 16:44:32 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:44:34 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:45:03 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:52:16 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 16:59:43 | INFO | Отправлены избранные переводы user_id: 734641318
+2025-05-19 17:08:05 | INFO | Вызвана команда /start пользователем user_id: 503513224
+2025-05-19 17:08:05 | INFO | Пользователю user_id: 503513224 отправлено приветственное сообщение
+2025-05-19 17:08:42 | INFO | User: 503513224. Выполнен перевод
+2025-05-19 17:08:42 | INFO | Добавлено в историю: user_id: 503513224. Действие: Выполнен перевод Ответ: Пересменка: Shift change
+2025-05-19 17:08:48 | INFO | Вызвана команда /start пользователем user_id: 378106992
+2025-05-19 17:08:48 | INFO | Пользователю user_id: 378106992 отправлено приветственное сообщение
+2025-05-19 17:09:17 | INFO | Вызвана команда /start пользователем user_id: 1079425765
+2025-05-19 17:09:17 | INFO | Пользователю user_id: 1079425765 отправлено приветственное сообщение
+2025-05-19 17:09:19 | INFO | Добавлено в историю: user_id: 503513224. Действие: Сменить язык Ответ: Язык перевода изменён на Испанский
+2025-05-19 17:09:19 | INFO | User: 503513224 сменил язык. Английский на Испанский
+2025-05-19 17:09:19 | INFO | User: 378106992. Выполнен перевод
+2025-05-19 17:09:19 | INFO | Добавлено в историю: user_id: 378106992. Действие: Выполнен перевод Ответ: Победа: Победа
+2025-05-19 17:09:39 | INFO | User: 503513224. Выполнен перевод
+2025-05-19 17:09:39 | INFO | Добавлено в историю: user_id: 503513224. Действие: Выполнен перевод Ответ: Пересменка: cambio de turno
+2025-05-19 17:09:43 | INFO | User: 503513224 добавил перевод в избранное. Пересменка: cambio de turno
+2025-05-19 17:09:43 | INFO | Добавлено в историю: user_id: 503513224. Действие: Перевод добавлен в избранное Ответ: Пересменка: cambio de turno
+2025-05-19 17:09:48 | INFO | User: 378106992. Выполнен перевод
+2025-05-19 17:09:48 | INFO | Добавлено в историю: user_id: 378106992. Действие: Выполнен перевод Ответ: Победа: Победа
+2025-05-19 17:10:19 | INFO | User: 503513224. Выполнен перевод
+2025-05-19 17:10:19 | INFO | Добавлено в историю: user_id: 503513224. Действие: Выполнен перевод Ответ: Пойдем погуляем: Vamos a dar un paseo
+2025-05-19 17:10:33 | INFO | User: 734641318. Выполнен перевод
+2025-05-19 17:10:33 | INFO | Добавлено в историю: user_id: 734641318. Действие: Выполнен перевод Ответ: Победа: Победа
+2025-05-19 17:10:36 | INFO | User: 503513224. Выполнен перевод
+2025-05-19 17:10:36 | INFO | Добавлено в историю: user_id: 503513224. Действие: Выполнен перевод Ответ: Мой кот - самый красивый: Mi gato es el más hermoso
+2025-05-19 17:10:39 | INFO | Добавлено в историю: user_id: 734641318. Действие: Сменить язык Ответ: Язык перевода изменён на Английский
+2025-05-19 17:10:39 | INFO | User: 734641318 сменил язык. Греческий на Английский
+2025-05-19 17:10:43 | INFO | User: 734641318. Выполнен перевод
+2025-05-19 17:10:43 | INFO | Добавлено в историю: user_id: 734641318. Действие: Выполнен перевод Ответ: Победа: Победа
+2025-05-19 17:10:47 | INFO | User: 734641318. Выполнен перевод
+2025-05-19 17:10:47 | INFO | Добавлено в историю: user_id: 734641318. Действие: Выполнен перевод Ответ: победа: победа
+2025-05-19 17:10:53 | INFO | User: 734641318. Выполнен перевод
+2025-05-19 17:10:53 | INFO | Добавлено в историю: user_id: 734641318. Действие: Выполнен перевод Ответ: victory: победа
+2025-05-19 17:10:56 | INFO | User: 734641318. Выполнен перевод
+2025-05-19 17:10:56 | INFO | Добавлено в историю: user_id: 734641318. Действие: Выполнен перевод Ответ: Тест: Test
+2025-05-19 17:11:30 | INFO | User: 378106992. Выполнен перевод
+2025-05-19 17:11:30 | INFO | Добавлено в историю: user_id: 378106992. Действие: Выполнен перевод Ответ: Урок: Урок
+2025-05-19 17:11:50 | INFO | User: 734641318. Выполнен перевод
+2025-05-19 17:11:50 | INFO | Добавлено в историю: user_id: 734641318. Действие: Выполнен перевод Ответ: урок: урок
+2025-05-19 17:12:01 | INFO | Добавлено в историю: user_id: 378106992. Действие: Сменить язык Ответ: Язык перевода изменён на Французский
+2025-05-19 17:12:01 | INFO | User: 378106992 сменил язык. Английский на Французский
+2025-05-19 17:12:05 | INFO | User: 734641318. Выполнен перевод
+2025-05-19 17:12:05 | INFO | Добавлено в историю: user_id: 734641318. Действие: Выполнен перевод Ответ: яблоко: apple
+2025-05-19 17:12:05 | INFO | User: 378106992. Выполнен перевод
+2025-05-19 17:12:05 | INFO | Добавлено в историю: user_id: 378106992. Действие: Выполнен перевод Ответ: Урок: Урок
+2025-05-19 17:12:15 | INFO | Добавлено в историю: user_id: 378106992. Действие: Сменить язык Ответ: Язык перевода изменён на Китайский
+2025-05-19 17:12:15 | INFO | User: 378106992 сменил язык. Французский на Китайский
+2025-05-19 17:12:17 | INFO | Добавлено в историю: user_id: 378106992. Действие: Сменить язык Ответ: Язык перевода изменён на Английский
+2025-05-19 17:12:17 | INFO | User: 378106992 сменил язык. Китайский на Английский
+2025-05-19 17:12:22 | INFO | Добавлено в историю: user_id: 378106992. Действие: Сменить язык Ответ: Язык перевода изменён на Казахский
+2025-05-19 17:12:22 | INFO | User: 378106992 сменил язык. Английский на Казахский
+2025-05-19 17:12:23 | INFO | Добавлено в историю: user_id: 378106992. Действие: Сменить язык Ответ: Язык перевода изменён на Китайский
+2025-05-19 17:12:23 | INFO | User: 378106992 сменил язык. Казахский на Китайский
+2025-05-19 17:12:30 | INFO | Добавлено в историю: user_id: 378106992. Действие: Сменить язык Ответ: Язык перевода изменён на Английский
+2025-05-19 17:12:30 | INFO | User: 378106992 сменил язык. Китайский на Английский
+2025-05-19 17:12:43 | INFO | User: 378106992. Выполнен перевод
+2025-05-19 17:12:43 | INFO | Добавлено в историю: user_id: 378106992. Действие: Выполнен перевод Ответ: Winer: Винер
+2025-05-19 17:12:50 | INFO | User: 378106992. Выполнен перевод
+2025-05-19 17:12:50 | INFO | Добавлено в историю: user_id: 378106992. Действие: Выполнен перевод Ответ: Winner: Победитель
+2025-05-19 17:13:01 | INFO | User: 378106992. Выполнен перевод
+2025-05-19 17:13:01 | INFO | Добавлено в историю: user_id: 378106992. Действие: Выполнен перевод Ответ: Победитель: Winner
+2025-05-19 17:15:36 | INFO | User: 378106992. Выполнен перевод
+2025-05-19 17:15:36 | INFO | Добавлено в историю: user_id: 378106992. Действие: Выполнен перевод Ответ: Победа: Победа
+2025-05-19 17:15:43 | INFO | User: 378106992. Выполнен перевод
+2025-05-19 17:15:43 | INFO | Добавлено в историю: user_id: 378106992. Действие: Выполнен перевод Ответ: победа: победа
+2025-05-19 17:15:52 | INFO | User: 378106992. Выполнен перевод
+2025-05-19 17:15:52 | INFO | Добавлено в историю: user_id: 378106992. Действие: Выполнен перевод Ответ: Утро: Morning
+2025-05-19 17:22:39 | INFO | User: 378106992. Выполнен перевод
+2025-05-19 17:22:39 | INFO | Добавлено в историю: user_id: 378106992. Действие: Выполнен перевод Ответ: Победа: Победа
+2025-05-19 17:22:46 | INFO | User: 378106992. Выполнен перевод
+2025-05-19 17:22:46 | INFO | Добавлено в историю: user_id: 378106992. Действие: Выполнен перевод Ответ: Лиса: Fox
+2025-05-19 17:22:57 | INFO | User: 378106992. Выполнен перевод
+2025-05-19 17:22:57 | INFO | Добавлено в историю: user_id: 378106992. Действие: Выполнен перевод Ответ: Капуста: Капуста
+2025-05-19 17:26:34 | INFO | User: 734641318. Выполнен перевод
+2025-05-19 17:26:34 | INFO | Добавлено в историю: user_id: 734641318. Действие: Выполнен перевод Ответ: Победа: Победа
+2025-05-19 17:27:31 | INFO | User: 734641318. Выполнен перевод
+2025-05-19 17:27:31 | INFO | Добавлено в историю: user_id: 734641318. Действие: Выполнен перевод Ответ: Победа: Победа
+2025-05-19 17:29:34 | INFO | User: 734641318. Выполнен перевод
+2025-05-19 17:29:34 | INFO | Добавлено в историю: user_id: 734641318. Действие: Выполнен перевод Ответ: Капуста: Капуста
+2025-05-19 17:30:23 | INFO | Отправлена история пользователю user: 378106992
+2025-05-19 17:30:45 | INFO | Отправлена история пользователю user: 378106992
+2025-05-19 17:30:50 | INFO | Отправлена история пользователю user: 378106992
+2025-05-19 17:30:53 | INFO | Отправлена история пользователю user: 378106992
+2025-05-19 17:32:44 | INFO | Пользователь user_id: 378106992 вызвал команду /stats
+2025-05-19 17:32:53 | INFO | Добавлено в историю: user_id: 378106992. Действие: Сменить язык Ответ: Язык перевода изменён на Персидский
+2025-05-19 17:32:53 | INFO | User: 378106992 сменил язык. Английский на Персидский
+2025-05-19 17:33:04 | INFO | User: 378106992. Выполнен перевод
+2025-05-19 17:33:04 | INFO | Добавлено в историю: user_id: 378106992. Действие: Выполнен перевод Ответ: Хвала: Спасибо
+2025-05-19 17:36:31 | INFO | Вызвана команда /start пользователем user_id: 556678511
+2025-05-19 17:36:31 | INFO | Пользователю user_id: 556678511 отправлено приветственное сообщение
+2025-05-19 17:36:43 | INFO | User: 556678511. Выполнен перевод
+2025-05-19 17:36:43 | INFO | Добавлено в историю: user_id: 556678511. Действие: Выполнен перевод Ответ: привет: Hello
+2025-05-19 17:40:31 | INFO | Вызвана команда /start пользователем user_id: 734641318
+2025-05-19 17:40:32 | INFO | Пользователю user_id: 734641318 отправлено приветственное сообщение
+2025-05-19 17:40:44 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 17:40:46 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 17:40:52 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 17:40:55 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 17:40:57 | INFO | Отправлена история пользователю user: 734641318
+2025-05-19 17:41:01 | INFO | Отправлены избранные переводы user_id: 734641318
+2025-05-19 17:53:51 | INFO | Вызвана команда /start пользователем user_id: 734641318
+2025-05-19 17:53:52 | INFO | Пользователю user_id: 734641318 отправлено приветственное сообщение
+2025-05-19 17:59:21 | INFO | Вызвана команда /start пользователем user_id: 734641318
+2025-05-19 17:59:48 | INFO | Вызвана команда /start пользователем user_id: 734641318
+2025-05-19 17:59:48 | INFO | Пользователю user_id: 734641318 отправлено приветственное сообщение
+2025-05-19 18:06:06 | INFO | User: 1079425765. Выполнен перевод
+2025-05-19 18:06:06 | INFO | Добавлено в историю: user_id: 1079425765. Действие: Выполнен перевод Ответ: привет: Hello
+2025-05-19 18:06:14 | INFO | User: 1079425765. Выполнен перевод
+2025-05-19 18:06:14 | INFO | Добавлено в историю: user_id: 1079425765. Действие: Выполнен перевод Ответ: как дела?: How are you?
+2025-05-20 11:29:50 | INFO | Вызвана команда /start пользователем user_id: 734641318
+2025-05-20 11:29:50 | INFO | Пользователю user_id: 734641318 отправлено приветственное сообщение
+2025-05-20 11:29:58 | INFO | Пользователь user_id: 734641318 вызвал команду /stats
+2025-05-20 11:30:02 | INFO | User: 734641318. Выполнен перевод
+2025-05-20 11:30:02 | INFO | Добавлено в историю: user_id: 734641318. Действие: Выполнен перевод Ответ: привет: Hello
+2025-05-20 11:30:03 | INFO | Пользователь user_id: 734641318 вызвал команду /stats
+2025-05-20 12:43:53 | INFO | Отправлены избранные переводы user_id: 734641318
